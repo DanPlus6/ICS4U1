@@ -92,7 +92,7 @@ src/
 ├── graphics				// rendering related stuff, (NOT restricted to top view layer)
 │   ├── AssetLoader.ts		// class (could singleton?) managing asset loading, mostly used at start to make sure needed assets are loaded
 │   ├── Render2DData.ts		// contract for 2d renderable element quantities
-│   ├── Renderable.ts		// class for renderable element (does not matter layer)
+│   ├── Renderable.ts		// interface for renderable element (does not matter layer)
 │   └── Sprite.ts			// a renderable element for images
 
 └── lib						// stateless functions (for sharing, decoupling & simplify responsibility)
