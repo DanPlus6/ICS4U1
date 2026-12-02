@@ -1,6 +1,6 @@
 import { GameObject } from "./GameObject.ts";
 
-class PlayerModel extends GameObject {
+export class CharacterModel extends GameObject {
     public static readonly DIR_D: string = 'down';
     public static readonly DIR_U: string = 'up';
     public static readonly DIR_L: string = 'left';
@@ -11,7 +11,7 @@ class PlayerModel extends GameObject {
 
     public get speed(): number { return this._speed; }
 
-    constructor(
+    protected constructor(
         x: number, y: number, width: number, height: number,
         speed: number, theta: number
     ) {
