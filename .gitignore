@@ -7,9 +7,14 @@
 # large binaries
 *.tar.gz
 *.gz
+!**/*small.tar.gz
+!**/*small.gz
 *.zip
+!**/*small.zip
 dist
 **/node_modules
+
+
 
 # IDEs
 .vscode
