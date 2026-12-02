@@ -1,6 +1,6 @@
 import { GameObject } from "./GameObject.ts";
 
-export class CharacterModel extends GameObject {
+export class Character extends GameObject {
     public static readonly DIR_D: string = 'down';
     public static readonly DIR_U: string = 'up';
     public static readonly DIR_L: string = 'left';
