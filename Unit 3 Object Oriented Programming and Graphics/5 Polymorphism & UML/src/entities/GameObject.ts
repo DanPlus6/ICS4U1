@@ -4,20 +4,20 @@
 * This class is intended to be inherited to set the underlying stats and data.
 */
 export class GameObject {
-    protected _x: number;
-    protected _y: number = 0;
-    protected _width: number = 0;
-    protected _height: number = 0;
+    protected x: number;
+    protected y: number = 0;
+    protected w: number = 0;
+    protected h: number = 0;
 
-    public get x(): number { return this._x; }
-    public get y(): number { return this._y; }
-    public get width(): number { return this._width; }
-    public get height(): number { return this._height; }
+    public get getX(): number { return this.x; }
+    public get getY(): number { return this.y; }
+    public get getW(): number { return this.w; }
+    public get getH(): number { return this.h; }
 
-    protected constructor(x: number, y: number, width: number, height: number) {
-        this._x = x;
-        this._y = y;
-        this._width = width;
-        this._height = height;
+    protected constructor(x: number, y: number, w: number, h: number) {
+        this.x = x;
+        this.y = y;
+        this.w = w;
+        this.h = h;
     }
 }

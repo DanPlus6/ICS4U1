@@ -9,7 +9,11 @@ export abstract class Character extends GameObject {
     protected speed: number; // the player’s movement speed
     protected theta: number;
 
-    public get gSpeed(): number { return this.speed; }
+    public get getSpd(): number { return this.speed; }
+    public get getDir(): number { return this.theta; }
+
+    protected destX: number;
+    protected destY: number;
 
     protected constructor(
         x: number, y: number, width: number, height: number,
@@ -20,8 +24,22 @@ export abstract class Character extends GameObject {
         this.theta = theta;
     }
 
-    public move(): void {
+    public move(x: number, y: number): void {
+        const distX: number = x - this.x;
+        const distY: number = y - this.y;
 
+        this.theta = Math.atan2(distY, distX);
+
+        while (this.x != x && this.y != y) {
+            this.x += this.speed * Math.cos(this.theta);
+            this.y += this.speed * Math.sin(this.theta);
+            
+            if (this.x >= x && this.y >= y) {
+                this.x = x;
+                this.y = y;
+                break;
+            }
+        }
     }
 
     public abstract speak(): void;

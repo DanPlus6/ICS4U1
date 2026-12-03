@@ -1,6 +1,8 @@
 import { Character } from "./Character";
 
 export class Cat extends Character {
+    protected override readonly speed: number = 16;
+
     constructor(
         x: number, y: number, w: number, h: number,
         speed: number, theta: number

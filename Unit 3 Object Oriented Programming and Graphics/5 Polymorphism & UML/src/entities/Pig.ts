@@ -10,6 +10,10 @@ export class Pig extends Character {
         super(x,y,w,h,speed,theta);
     }
 
+    public override move(x: number, y: number): void {
+        
+    }
+
     public override speak(): void {
         console.log('oink');
     }
