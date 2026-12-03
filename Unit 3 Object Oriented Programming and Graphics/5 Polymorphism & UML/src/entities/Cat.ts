@@ -7,4 +7,8 @@ export class Cat extends Character {
     ) {
         super(x,y,w,h,speed,theta);
     }
+
+    public override speak(): void {
+        console.log('meow');
+    }
 }
