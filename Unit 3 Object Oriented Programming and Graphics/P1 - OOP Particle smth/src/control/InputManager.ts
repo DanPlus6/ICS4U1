@@ -31,32 +31,32 @@ export class InputManager {
                 this.keys = {};
         }
 
-        /** clear keys on window unfocus */
-        private wUnfocus = () => this.keys.clear();
+        /** clear keys on window unfwUfc */
+        private wUfc = () => this.keys.clear();
         /** track keys when pressed */
-        private kDown = (e: KeyboardEvent) => this.keys.set(e.key, true);
+        private kD = (e: KeyboardEvent) => this.keys.set(e.key, true);
         /** track keys when released */
         private kUp = (e: KeyboardEvent) => this.keys.set(e.key, false);
         /** track when mouse pressed */
-        private mDown = () => this.keys.set('mousedown', true);
+        private mD = () => this.keys.set('mousedown', true);
         /** track when mouse released */
-        private mUp = () => this.keys.set('mouseup', false);
+        private mU = () => this.keys.set('mouseup', false);
 
         /** start listening for keyboard & mouse events */
         private start() {
-                window.addEventListener('blur',this.wUnfocus);
-                window.addEventListener('keydown', this.kDown);
+                window.addEventListener('blur',this.wUfc);
+                window.addEventListener('keydown', this.kD);
                 window.addEventListener('keyup', this.kUp);
-                Canvas.inst().cv.addEventListener('mousedown', this.mDown);
-                Canvas.inst().cv.addEventListener('mouseup', this.mUp);
+                Canvas.inst().cv.addEventListener('mousedown', this.mD);
+                Canvas.inst().cv.addEventListener('mouseup', this.mU);
         }
 
         /** stop listening for keyboard & mouse events */
         private stop() {
-                window.addEventListener('blur',this.wUnfocus);
-                window.removeEventListener('keydown', this.kDown);
+                window.addEventListener('blur',this.wUfc);
+                window.removeEventListener('keydown', this.kD);
                 window.removeEventListener('keyup', this.kUp);
-                Canvas.inst().cv.removeEventListener('mousedown', this.mDown);
-                Canvas.inst().cv.addEventListener('mouseup', this.mUp);
+                Canvas.inst().cv.removeEventListener('mousedown', this.mD);
+                Canvas.inst().cv.addEventListener('mouseup', this.mU);
         }
 }
