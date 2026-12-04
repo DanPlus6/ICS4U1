@@ -31,16 +31,16 @@ export class InputManager {
                 this.keys = {};
         }
 
-        /** clear keys on window unfwUfc */
+        /** clear keys on window unfocus */
         private wUfc = () => this.keys.clear();
         /** track keys when pressed */
-        private kD = (e: KeyboardEvent) => this.keys.set(e.key, true);
+        private kD = (e: KeyboardEvent) => this.keys[e.key] = true;
         /** track keys when released */
-        private kUp = (e: KeyboardEvent) => this.keys.set(e.key, false);
+        private kUp = (e: KeyboardEvent) => this.keys[e.key] = false;
         /** track when mouse pressed */
-        private mD = () => this.keys.set('mousedown', true);
+        private mD = () => this.keys['mousedown'] = true;
         /** track when mouse released */
-        private mU = () => this.keys.set('mouseup', false);
+        private mU = () => this.keys['mouseup'] = false;
 
         /** start listening for keyboard & mouse events */
         private start() {
